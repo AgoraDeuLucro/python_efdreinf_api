@@ -13,9 +13,11 @@ def _texto(elem, tag: str, default=None):
     filho = elem.find(f".//{tag}")
     if filho is not None and filho.text:
         return filho.text.strip()
-    filho = elem.find(f".//*[local-name()='{tag}']")
-    if filho is not None and filho.text:
-        return filho.text.strip()
+    # Fallback para XML com namespace: `.find()` (ElementPath) nao suporta o predicado
+    # `local-name()`, portanto usa-se `.xpath()`.
+    for filho in elem.xpath(f".//*[local-name()='{tag}']"):
+        if filho.text:
+            return filho.text.strip()
     return default
 
 

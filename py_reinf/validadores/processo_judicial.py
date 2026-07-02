@@ -24,8 +24,16 @@ def validar_processo_judicial(numero_formatado: str) -> bool:
 
 
 def verificar_processo_completo(numero_formatado: str) -> bool:
-    """Verificacao final: numero completo com DV deve ter modulo 97 igual a 1."""
+    """Verificacao final: numero completo com DV deve ter modulo 97 igual a 1.
+
+    O digito verificador aparece no meio do numero formatado (NNNNNNN-DD.AAAA.J.TR.OOOO),
+    mas o teste da ISO 7064 (mod 97-10) exige o DV ao final da sequencia; por isso os
+    digitos sao reordenados para NNNNNNN+AAAA+J+TR+OOOO+DD antes do calculo.
+    """
     limpo = "".join(filter(str.isdigit, numero_formatado))
     if len(limpo) != 20:
         return False
-    return int(limpo) % 97 == 1
+    n_parte1, dv, resto = limpo[:7], limpo[7:9], limpo[9:]
+    ano, segmento_justica, tribunal, origem = resto[:4], resto[4], resto[5:7], resto[7:]
+    sequencia_iso = n_parte1 + ano + segmento_justica + tribunal + origem + dv
+    return int(sequencia_iso) % 97 == 1

@@ -32,9 +32,11 @@ _PER_APUR_RE = re.compile(r"^\d{4}-\d{2}$")
 
 
 def _texto(elem, tag: str, default=None):
-    filho = elem.find(f".//*[local-name()='{tag}']")
-    if filho is not None and filho.text:
-        return filho.text.strip()
+    # `.find()` (ElementPath) nao suporta o predicado `local-name()`; usa-se `.xpath()`
+    # para lidar com respostas XML com namespace.
+    for filho in elem.xpath(f".//*[local-name()='{tag}']"):
+        if filho.text:
+            return filho.text.strip()
     return default
 
 
