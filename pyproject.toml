@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "py_reinf"
-version = "0.2.0"
+version = "0.2.1"
 description = "Wrapper não oficial para comunicação com a EFD-Reinf (Receita Federal)"
 readme = "README.md"
 requires-python = ">=3.10"

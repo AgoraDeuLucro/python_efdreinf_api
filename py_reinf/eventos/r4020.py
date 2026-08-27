@@ -19,7 +19,7 @@ from dataclasses import dataclass, field
 
 from lxml import etree
 
-from ..xml_utils import add_texto
+from ..xml_utils import add_texto, formatar_valor_reinf
 from . import registrar
 from .base import EventoBase
 from .categorias import EventoCategoria
@@ -32,6 +32,13 @@ class InfoComplContri:
 
 @dataclass
 class Retencoes:
+    """Retencoes na fonte dentro de ``infoPgto/retencoes`` (XSD R-4020).
+
+    Valores monetarios devem seguir o padrao ``N,DD`` (virgula decimal), ou podem
+    ser ``int``/``float``/``Decimal`` — a serializacao normaliza via
+    ``formatar_valor_reinf``.
+    """
+
     vlr_base_ir: str | None = None
     vlr_ir: str | None = None
     vlr_base_agreg: str | None = None
@@ -110,6 +117,13 @@ class InfoPgtoExt:
 
 @dataclass
 class InfoPgto:
+    """Pagamento em ``idePgto/infoPgto`` (XSD R-4020).
+
+    Tags de valor: ``vlrBruto`` e o bloco plano ``retencoes`` (nao existe
+    ``vlrRendBruto``/``infoIR``/``infoAgRet`` neste evento). Monetarios usam
+    padrao ``N,DD`` ou sao normalizados na serializacao por ``formatar_valor_reinf``.
+    """
+
     dt_fg: str
     vlr_bruto: str | None = None
     ind_fci_scp: int | None = None
@@ -191,7 +205,7 @@ class EventoR4020(EventoBase):
     def _montar_info_pgto(cls, pai: etree._Element, info: InfoPgto) -> None:
         info_pgto_el = etree.SubElement(pai, "infoPgto")
         add_texto(info_pgto_el, "dtFG", info.dt_fg, obrigatorio=True)
-        add_texto(info_pgto_el, "vlrBruto", info.vlr_bruto)
+        add_texto(info_pgto_el, "vlrBruto", formatar_valor_reinf(info.vlr_bruto))
         add_texto(info_pgto_el, "indFciScp", info.ind_fci_scp)
         add_texto(info_pgto_el, "nrInscFciScp", info.nr_insc_fci_scp)
         add_texto(info_pgto_el, "percSCP", info.perc_scp)
@@ -201,33 +215,33 @@ class EventoR4020(EventoBase):
         add_texto(info_pgto_el, "observ", info.observ)
         if info.retencoes is not None:
             ret = etree.SubElement(info_pgto_el, "retencoes")
-            add_texto(ret, "vlrBaseIR", info.retencoes.vlr_base_ir)
-            add_texto(ret, "vlrIR", info.retencoes.vlr_ir)
-            add_texto(ret, "vlrBaseAgreg", info.retencoes.vlr_base_agreg)
-            add_texto(ret, "vlrAgreg", info.retencoes.vlr_agreg)
-            add_texto(ret, "vlrBaseCSLL", info.retencoes.vlr_base_csll)
-            add_texto(ret, "vlrCSLL", info.retencoes.vlr_csll)
-            add_texto(ret, "vlrBaseCofins", info.retencoes.vlr_base_cofins)
-            add_texto(ret, "vlrCofins", info.retencoes.vlr_cofins)
-            add_texto(ret, "vlrBasePP", info.retencoes.vlr_base_pp)
-            add_texto(ret, "vlrPP", info.retencoes.vlr_pp)
+            add_texto(ret, "vlrBaseIR", formatar_valor_reinf(info.retencoes.vlr_base_ir))
+            add_texto(ret, "vlrIR", formatar_valor_reinf(info.retencoes.vlr_ir))
+            add_texto(ret, "vlrBaseAgreg", formatar_valor_reinf(info.retencoes.vlr_base_agreg))
+            add_texto(ret, "vlrAgreg", formatar_valor_reinf(info.retencoes.vlr_agreg))
+            add_texto(ret, "vlrBaseCSLL", formatar_valor_reinf(info.retencoes.vlr_base_csll))
+            add_texto(ret, "vlrCSLL", formatar_valor_reinf(info.retencoes.vlr_csll))
+            add_texto(ret, "vlrBaseCofins", formatar_valor_reinf(info.retencoes.vlr_base_cofins))
+            add_texto(ret, "vlrCofins", formatar_valor_reinf(info.retencoes.vlr_cofins))
+            add_texto(ret, "vlrBasePP", formatar_valor_reinf(info.retencoes.vlr_base_pp))
+            add_texto(ret, "vlrPP", formatar_valor_reinf(info.retencoes.vlr_pp))
         for proc_ret in info.info_proc_ret:
             ipr = etree.SubElement(info_pgto_el, "infoProcRet")
             add_texto(ipr, "tpProcRet", proc_ret.tp_proc_ret, obrigatorio=True)
             add_texto(ipr, "nrProcRet", proc_ret.nr_proc_ret, obrigatorio=True)
             add_texto(ipr, "codSusp", proc_ret.cod_susp)
-            add_texto(ipr, "vlrBaseSuspIR", proc_ret.vlr_base_susp_ir)
-            add_texto(ipr, "vlrNIR", proc_ret.vlr_nir)
-            add_texto(ipr, "vlrDepIR", proc_ret.vlr_dep_ir)
-            add_texto(ipr, "vlrBaseSuspCSLL", proc_ret.vlr_base_susp_csll)
-            add_texto(ipr, "vlrNCSLL", proc_ret.vlr_ncsll)
-            add_texto(ipr, "vlrDepCSLL", proc_ret.vlr_dep_csll)
-            add_texto(ipr, "vlrBaseSuspCofins", proc_ret.vlr_base_susp_cofins)
-            add_texto(ipr, "vlrNCofins", proc_ret.vlr_n_cofins)
-            add_texto(ipr, "vlrDepCofins", proc_ret.vlr_dep_cofins)
-            add_texto(ipr, "vlrBaseSuspPP", proc_ret.vlr_base_susp_pp)
-            add_texto(ipr, "vlrNPP", proc_ret.vlr_npp)
-            add_texto(ipr, "vlrDepPP", proc_ret.vlr_dep_pp)
+            add_texto(ipr, "vlrBaseSuspIR", formatar_valor_reinf(proc_ret.vlr_base_susp_ir))
+            add_texto(ipr, "vlrNIR", formatar_valor_reinf(proc_ret.vlr_nir))
+            add_texto(ipr, "vlrDepIR", formatar_valor_reinf(proc_ret.vlr_dep_ir))
+            add_texto(ipr, "vlrBaseSuspCSLL", formatar_valor_reinf(proc_ret.vlr_base_susp_csll))
+            add_texto(ipr, "vlrNCSLL", formatar_valor_reinf(proc_ret.vlr_ncsll))
+            add_texto(ipr, "vlrDepCSLL", formatar_valor_reinf(proc_ret.vlr_dep_csll))
+            add_texto(ipr, "vlrBaseSuspCofins", formatar_valor_reinf(proc_ret.vlr_base_susp_cofins))
+            add_texto(ipr, "vlrNCofins", formatar_valor_reinf(proc_ret.vlr_n_cofins))
+            add_texto(ipr, "vlrDepCofins", formatar_valor_reinf(proc_ret.vlr_dep_cofins))
+            add_texto(ipr, "vlrBaseSuspPP", formatar_valor_reinf(proc_ret.vlr_base_susp_pp))
+            add_texto(ipr, "vlrNPP", formatar_valor_reinf(proc_ret.vlr_npp))
+            add_texto(ipr, "vlrDepPP", formatar_valor_reinf(proc_ret.vlr_dep_pp))
         if info.info_proc_jud is not None:
             ipj = etree.SubElement(info_pgto_el, "infoProcJud")
             add_texto(ipj, "nrProc", info.info_proc_jud.nr_proc, obrigatorio=True)
@@ -259,11 +273,13 @@ class EventoR4020(EventoBase):
         if desp is None:
             return
         dpj = etree.SubElement(pai, "despProcJud")
-        add_texto(dpj, "vlrDespCustas", desp.vlr_desp_custas, obrigatorio=True)
-        add_texto(dpj, "vlrDespAdvogados", desp.vlr_desp_advogados, obrigatorio=True)
+        add_texto(dpj, "vlrDespCustas", formatar_valor_reinf(desp.vlr_desp_custas), obrigatorio=True)
+        add_texto(
+            dpj, "vlrDespAdvogados", formatar_valor_reinf(desp.vlr_desp_advogados), obrigatorio=True
+        )
         for adv in desp.ide_adv:
             ide_adv_el = etree.SubElement(dpj, "ideAdv")
             add_texto(ide_adv_el, "tpInscAdv", adv.tp_insc_adv, obrigatorio=True)
             add_texto(ide_adv_el, "nrInscAdv", adv.nr_insc_adv, obrigatorio=True)
-            add_texto(ide_adv_el, "vlrAdv", adv.vlr_adv)
+            add_texto(ide_adv_el, "vlrAdv", formatar_valor_reinf(adv.vlr_adv))
 

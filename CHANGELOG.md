@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.1
+
+- `formatar_valor_reinf` em `xml_utils` normaliza monetarios para o padrao XSD
+  ``N,DD`` (virgula), aceitando str/int/float/Decimal
+- R-4020: serializacao de `infoPgto`/`retencoes` (e demais valores do bloco)
+  passa pelos campos monetarios via o helper; docstrings de `InfoPgto`/`Retencoes`
+  documentam o mapeamento correto (`vlrBruto` + `retencoes`, sem `infoIR`/`infoAgRet`)
+
 ## 0.2.0
 
 - Todos os 18 eventos de negocio (R-1000 a R-4099) implementados como dataclasses
