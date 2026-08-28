@@ -3,9 +3,3 @@ lxml>=5.2
 signxml>=4.0
 cryptography>=42.0
 requests-pkcs12>=1.25
-
-[dev]
-pytest>=8.0
-pytest-cov
-requests-mock>=1.12
-freezegun>=1.5

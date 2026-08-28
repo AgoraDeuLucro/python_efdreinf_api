@@ -1,11 +1,11 @@
 Metadata-Version: 2.4
 Name: py_reinf
-Version: 0.2.1
+Version: 0.2.2
 Summary: Wrapper não oficial para comunicação com a EFD-Reinf (Receita Federal)
 Author: Yuri Gomes
-Author-email: Yuri Gomes <yurialdegomes@gmail.com>
-License: MIT
-Keywords: efd-reinf,reinf,sped,receita-federal
+Author-email: yurialdegomes@gmail.com
+License: MIT License
+Keywords: efd-reinf reinf sped receita-federal
 Requires-Python: >=3.10
 Description-Content-Type: text/markdown
 License-File: LICENSE
@@ -14,14 +14,16 @@ Requires-Dist: lxml>=5.2
 Requires-Dist: signxml>=4.0
 Requires-Dist: cryptography>=42.0
 Requires-Dist: requests-pkcs12>=1.25
-Provides-Extra: dev
-Requires-Dist: pytest>=8.0; extra == "dev"
-Requires-Dist: pytest-cov; extra == "dev"
-Requires-Dist: requests-mock>=1.12; extra == "dev"
-Requires-Dist: freezegun>=1.5; extra == "dev"
 Dynamic: author
+Dynamic: author-email
+Dynamic: description
+Dynamic: description-content-type
+Dynamic: keywords
+Dynamic: license
 Dynamic: license-file
+Dynamic: requires-dist
 Dynamic: requires-python
+Dynamic: summary
 
 # py_reinf
 

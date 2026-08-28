@@ -1,6 +1,5 @@
 LICENSE
 README.md
-pyproject.toml
 setup.py
 py_reinf/__init__.py
 py_reinf/assinatura.py
