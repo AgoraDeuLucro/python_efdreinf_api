@@ -13,6 +13,20 @@ from .exceptions import AssinaturaError
 def assinar_evento_xml(xml_element: etree._Element, certificado: CertificadoA1) -> etree._Element:
     """Assina o evento com XML-DSig enveloped (RSA-SHA256, C14N classico, EndCertOnly).
 
+    Args:
+        xml_element: Elemento XML raiz do evento a assinar.
+        certificado: Certificado A1 com chave e certificado PEM.
+
+    Returns:
+        Elemento XML com a assinatura enveloped anexada.
+
+    Raises:
+        AssinaturaError: Se a assinatura falhar.
+
+    Documentação:
+        Manual eSocial v1.16 §6.7; Manual EFD-Reinf secao 3.2.
+        EndCertOnly: passa somente o certificado do usuario final (sem cadeia).
+
     IMPORTANTE sobre o namespace da assinatura: o manual (secao 3.2) exibe a tag
     `<Signature>` com namespace default (`xmlns="http://www.w3.org/2000/09/xmldsig#"`,
     sem prefixo). O `signxml` emite `<ds:Signature ...>`. Reescrever o prefixo `ds:` para
@@ -36,6 +50,18 @@ def assinar_evento_xml(xml_element: etree._Element, certificado: CertificadoA1) 
 
 
 def verificar_assinatura(xml_bytes: bytes, cert_pem: bytes) -> bool:
+    """Verifica a assinatura XML-DSig de um documento.
+
+    Args:
+        xml_bytes: Documento XML assinado em bytes.
+        cert_pem: Certificado PEM esperado do assinante.
+
+    Returns:
+        ``True`` se a assinatura for valida; ``False`` caso contrario.
+
+    Documentação:
+        Manual eSocial v1.16 §6.8; Manual EFD-Reinf secao de verificacao de assinatura.
+    """
     try:
         XMLVerifier().verify(xml_bytes, x509_cert=cert_pem)
         return True

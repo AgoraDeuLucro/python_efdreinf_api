@@ -1,5 +1,5 @@
 venv/
-tests/
-*test*
+.venv/
+__pycache__/
 *.pyc
 .directory
