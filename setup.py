@@ -5,7 +5,7 @@ with open("README.md", "r", encoding="utf-8") as arq:
 
 setup(
     name="py_reinf",
-    version="0.2.2",
+    version="0.3.0",
     license="MIT License",
     author="Yuri Gomes",
     long_description=readme,

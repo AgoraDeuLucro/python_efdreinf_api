@@ -2,6 +2,14 @@
 
 Wrapper Python não oficial para comunicação com a **EFD-Reinf** (Receita Federal).
 
+**Versão atual: 0.3.0**
+
+> **Aviso de migração (0.3.0):** o eSocial saiu desta lib. A partir da versão 0.3.0,
+> o `py_reinf` cuida só da EFD-Reinf. Para os eventos do eSocial, use a lib
+> independente **`py_esocial`** (repositório
+> [AgoraDeuLucro/python_esocialws_api](https://github.com/AgoraDeuLucro/python_esocialws_api)).
+> Quem importava `py_reinf.esocial` deve trocar para `py_esocial`.
+
 # Material de apoio
 
 O primeiro passo é ter o código de sua biblioteca separado em uma pasta

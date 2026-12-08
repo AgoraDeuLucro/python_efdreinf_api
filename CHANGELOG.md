@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.3.0
+
+- **Quebra de compatibilidade:** o suporte ao eSocial foi removido desta lib.
+  Os pacotes `py_reinf.esocial`, os testes `tests/esocial`, os schemas
+  `schemas/esocial` e `docs/FONTES_XSD_ESOCIAL.md` saíram. O eSocial agora vive
+  na lib independente `py_esocial` (repositório AgoraDeuLucro/python_esocialws_api, versão 0.3.0).
+- `identificador`: removido o modo eSocial (`_ID_PATTERN_ESOCIAL`, `_gerar_esocial`
+  e o parâmetro `modo`); a geração de Id passa a ser só da EFD-Reinf.
+- `__version__` sincronizado com o `setup.py` (estava em 0.2.1).
+- CI: novo workflow `.github/workflows/testes.yml` rodando o pytest em Python 3.10 a 3.13.
+
 ## 0.2.1
 
 - `formatar_valor_reinf` em `xml_utils` normaliza monetarios para o padrao XSD
