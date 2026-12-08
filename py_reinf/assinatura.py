@@ -24,7 +24,7 @@ def assinar_evento_xml(xml_element: etree._Element, certificado: CertificadoA1) 
         AssinaturaError: Se a assinatura falhar.
 
     Documentação:
-        Manual eSocial v1.16 §6.7; Manual EFD-Reinf secao 3.2.
+        Manual EFD-Reinf secao 3.2.
         EndCertOnly: passa somente o certificado do usuario final (sem cadeia).
 
     IMPORTANTE sobre o namespace da assinatura: o manual (secao 3.2) exibe a tag
@@ -60,7 +60,7 @@ def verificar_assinatura(xml_bytes: bytes, cert_pem: bytes) -> bool:
         ``True`` se a assinatura for valida; ``False`` caso contrario.
 
     Documentação:
-        Manual eSocial v1.16 §6.8; Manual EFD-Reinf secao de verificacao de assinatura.
+        Manual EFD-Reinf secao de verificacao de assinatura.
     """
     try:
         XMLVerifier().verify(xml_bytes, x509_cert=cert_pem)

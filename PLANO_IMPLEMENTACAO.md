@@ -949,7 +949,7 @@ class LoteBuilder:
         # NOTA (ver Fase 6 / docs/FONTES_XSD.md): a estrutura interna completa do envelope do
         # lote (nomes exatos dos elementos que agrupam os eventos, eventuais metadados de
         # lote como idEnvioLote) NAO esta detalhada neste manual alem do namespace da secao
-        # 4.3. A convencao abaixo segue o padrao usual de lotes eSocial/SPED (elemento
+        # 4.3. A convencao abaixo segue o padrao usual de lotes SPED/EFD-Reinf (elemento
         # <loteEventos> contendo N elementos <evento> com o Id do evento, cada um envolvendo
         # o XML assinado do evento) e DEVE ser validada contra o XSD oficial
         # envioLoteEventosAssincrono-v1_00_00.xsd antes do uso em producao.
@@ -1348,7 +1348,7 @@ Conteúdo esperado deste documento (a ser escrito pela IA executora):
 
 1. Onde obter os "Pacotes de liberação" oficiais com os XSDs de cada evento (portal SPED / Receita
    Federal — buscar por "EFD-Reinf leiautes XSD" na área de downloads oficial; e/ou repositório GitHub
-   oficial do eSocial/Reinf, se disponível).
+   oficial do EFD-Reinf, se disponível).
 2. Checklist por evento a preencher: nome exato do namespace/versão vigente, nome exato da tag raiz
    (`evtXxxxx`), nome exato da tag de conteúdo (`infoXxxxx`), lista de campos com tipo/tamanho/
    obrigatoriedade/cardinalidade, grupos repetíveis (ex.: `nfs` no R-2010) modelados como
